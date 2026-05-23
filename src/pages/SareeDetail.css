@@ -1,0 +1,413 @@
+/* ===== SAREE DETAIL PAGE ===== */
+.saree-detail-page {
+  min-height: 100vh;
+  padding-top: 6rem;
+}
+
+/* --- Loading --- */
+.saree-detail-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  gap: 1rem;
+  color: var(--text-secondary);
+  font-family: 'Poppins', sans-serif;
+}
+
+.saree-detail-loading__spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: detailSpin 0.8s linear infinite;
+}
+
+@keyframes detailSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Breadcrumb --- */
+.saree-detail-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.saree-detail-breadcrumb a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.saree-detail-breadcrumb a:hover {
+  color: var(--gold);
+}
+
+.saree-detail-breadcrumb svg {
+  color: var(--border-color);
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.saree-detail-breadcrumb span {
+  color: var(--gold);
+}
+
+/* --- Main Content --- */
+.saree-detail-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* --- Image Section --- */
+.saree-detail-image-section {
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+}
+
+.saree-detail-image-wrap {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  cursor: crosshair;
+  aspect-ratio: 3 / 4;
+}
+
+.saree-detail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.saree-detail-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.4rem 1rem;
+  background: linear-gradient(135deg, var(--gold) 0%, #B8962E 100%);
+  color: var(--bg-dark);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.saree-detail-zoom-hint {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  background: rgba(26, 10, 18, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  z-index: 2;
+  transition: opacity 0.3s;
+}
+
+.saree-detail-image-wrap--zoomed .saree-detail-zoom-hint {
+  opacity: 0;
+}
+
+/* --- Info Section --- */
+.saree-detail-info {
+  padding: 1rem 0;
+}
+
+.saree-detail-category-tag {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  color: var(--gold);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.saree-detail-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.saree-detail-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.saree-detail-price__symbol {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.saree-detail-price__amount {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+}
+
+.saree-detail-price-note {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.saree-detail-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+  margin: 1.5rem 0;
+}
+
+/* --- Specs --- */
+.saree-detail-specs__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.saree-detail-specs__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.saree-detail-spec {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+
+.saree-detail-spec:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.saree-detail-spec__icon {
+  font-size: 1.2rem;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.saree-detail-spec__label {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.saree-detail-spec__value {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* --- Description --- */
+.saree-detail-description h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin-bottom: 0.8rem;
+}
+
+.saree-detail-description p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* --- Actions --- */
+.saree-detail-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.saree-detail-tryon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, var(--gold) 0%, #B8962E 100%);
+  color: var(--bg-dark);
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  flex: 1;
+  justify-content: center;
+}
+
+.saree-detail-tryon-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(212, 175, 55, 0.35);
+}
+
+/* --- Trust --- */
+.saree-detail-trust {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding: 1.2rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+
+.saree-detail-trust__item {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.saree-detail-trust__item span {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ===== RELATED SAREES ===== */
+.saree-detail-related {
+  padding: 5rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.saree-detail-related__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.saree-detail-related__tag {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.saree-detail-related__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.saree-detail-related__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  color: var(--gold);
+}
+
+.saree-detail-related__divider span:first-child,
+.saree-detail-related__divider span:last-child {
+  width: 50px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.saree-detail-related__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .saree-detail-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .saree-detail-image-section {
+    position: static;
+  }
+
+  .saree-detail-image-wrap {
+    max-height: 500px;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .saree-detail-page {
+    padding-top: 5rem;
+  }
+
+  .saree-detail-content {
+    padding: 1rem;
+  }
+
+  .saree-detail-specs__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .saree-detail-trust {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .saree-detail-related {
+    padding: 3rem 1rem;
+  }
+}

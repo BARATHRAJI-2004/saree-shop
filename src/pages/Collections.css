@@ -1,0 +1,381 @@
+/* ===== COLLECTIONS PAGE ===== */
+.collections-page {
+  min-height: 100vh;
+}
+
+/* --- Header --- */
+.collections-header {
+  padding: 8rem 2rem 4rem;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(40, 15, 25, 0.6) 0%, transparent 100%);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.collections-header__tag {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.collections-header__title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.collections-header__desc {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* --- Body Layout --- */
+.collections-body {
+  display: flex;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 2rem;
+  gap: 2rem;
+  position: relative;
+}
+
+/* --- Mobile Filter Button --- */
+.collections-mobile-filter-btn {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--gold);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.collections-mobile-filter-btn:hover {
+  border-color: var(--gold);
+}
+
+.collections-filter-badge {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+/* --- Sidebar --- */
+.collections-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.collections-sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.collections-sidebar__header h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--text-primary);
+  font-size: 1.3rem;
+}
+
+.collections-sidebar__close {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.collections-sidebar__close:hover {
+  color: var(--gold);
+}
+
+.collections-clear-filters {
+  width: 100%;
+  padding: 0.6rem;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--gold);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s;
+}
+
+.collections-clear-filters:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: var(--gold);
+}
+
+/* --- Filter Groups --- */
+.collections-filter-group {
+  margin-bottom: 1.5rem;
+}
+
+.collections-filter-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.8rem;
+}
+
+.collections-filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.collections-filter-chip {
+  padding: 0.4rem 0.9rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  color: var(--text-secondary);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.collections-filter-chip:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.collections-filter-chip--active {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.08) 100%);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* --- Select --- */
+.collections-select-wrap {
+  position: relative;
+}
+
+.collections-select {
+  width: 100%;
+  padding: 0.7rem 2rem 0.7rem 0.9rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.3s;
+}
+
+.collections-select:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.collections-select option {
+  background: #1A0A12;
+  color: var(--text-primary);
+}
+
+.collections-select-icon {
+  position: absolute;
+  right: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  pointer-events: none;
+  font-size: 0.9rem;
+}
+
+/* --- Overlay --- */
+.collections-overlay {
+  display: none;
+}
+
+/* --- Main Content --- */
+.collections-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.collections-results-bar {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.collections-results-count {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.collections-results-count strong {
+  color: var(--gold);
+}
+
+.collections-results-count em {
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* --- Grid --- */
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.collections-grid-item {
+  animation: collectionsSlideUp 0.6s ease-out both;
+}
+
+@keyframes collectionsSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Empty State --- */
+.collections-empty {
+  text-align: center;
+  padding: 5rem 2rem;
+}
+
+.collections-empty__icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+}
+
+.collections-empty h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  margin-bottom: 0.8rem;
+}
+
+.collections-empty p {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.collections-empty__btn {
+  padding: 0.8rem 2rem;
+  background: linear-gradient(135deg, var(--gold) 0%, #B8962E 100%);
+  border: none;
+  border-radius: 8px;
+  color: var(--bg-dark);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.collections-empty__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .collections-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .collections-body {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .collections-mobile-filter-btn {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .collections-sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 85%;
+    max-width: 350px;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0 16px 16px 0;
+    z-index: 1000;
+    transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    padding-top: 1.5rem;
+  }
+
+  .collections-sidebar--open {
+    left: 0;
+  }
+
+  .collections-sidebar__close {
+    display: block;
+  }
+
+  .collections-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 999;
+    backdrop-filter: blur(4px);
+  }
+
+  .collections-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+}

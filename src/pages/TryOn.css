@@ -1,0 +1,530 @@
+/* ===== TRY ON PAGE ===== */
+.tryon-page {
+  min-height: 100vh;
+  padding-top: 5rem;
+  padding-bottom: 3rem;
+}
+
+/* --- Header --- */
+.tryon-header {
+  text-align: center;
+  padding: 3rem 2rem 2rem;
+}
+
+.tryon-header__tag {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.tryon-header__title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--text-primary);
+  margin-bottom: 0.8rem;
+}
+
+.tryon-header__desc {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* --- Tabs --- */
+.tryon-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.tryon-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 2rem;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tryon-tab:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.tryon-tab--active {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.05) 100%);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* --- Content Layout --- */
+.tryon-content {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* --- Preview Area --- */
+.tryon-preview-area {
+  position: relative;
+}
+
+.tryon-camera-wrap,
+.tryon-upload-wrap,
+.tryon-captured {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  min-height: 400px;
+}
+
+/* Camera */
+.tryon-webcam {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.tryon-overlay-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: 2;
+}
+
+.tryon-camera-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  gap: 1rem;
+}
+
+.tryon-camera-error svg {
+  font-size: 3rem;
+  color: var(--gold);
+}
+
+.tryon-camera-error h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--text-primary);
+  font-size: 1.4rem;
+}
+
+.tryon-camera-error p {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Upload */
+.tryon-upload-wrap {
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.tryon-upload-wrap--dragging {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.tryon-upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  gap: 0.8rem;
+  min-height: 400px;
+}
+
+.tryon-upload-placeholder__icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.1);
+  border: 2px dashed var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  transition: all 0.3s;
+}
+
+.tryon-upload-wrap:hover .tryon-upload-placeholder__icon,
+.tryon-upload-wrap--dragging .tryon-upload-placeholder__icon {
+  border-color: var(--gold);
+  transform: scale(1.05);
+}
+
+.tryon-upload-placeholder h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--text-primary);
+}
+
+.tryon-upload-placeholder p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.tryon-upload-placeholder__formats {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  color: rgba(196, 168, 130, 0.6);
+}
+
+.tryon-uploaded-preview {
+  position: relative;
+  min-height: 400px;
+}
+
+.tryon-uploaded-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.tryon-change-photo {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 1.2rem;
+  background: rgba(26, 10, 18, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--gold);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  z-index: 5;
+}
+
+.tryon-change-photo:hover {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.15);
+}
+
+/* Captured */
+.tryon-captured img {
+  width: 100%;
+  display: block;
+}
+
+.tryon-captured__actions {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  justify-content: center;
+  background: rgba(26, 10, 18, 0.9);
+}
+
+/* Buttons */
+.tryon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+}
+
+.tryon-btn--primary {
+  background: linear-gradient(135deg, var(--gold) 0%, #B8962E 100%);
+  color: var(--bg-dark);
+  font-weight: 600;
+}
+
+.tryon-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+}
+
+.tryon-btn--secondary {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.tryon-btn--secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* --- Controls Panel --- */
+.tryon-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tryon-control-group {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.2rem;
+}
+
+.tryon-control-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.8rem;
+}
+
+.tryon-control-value {
+  margin-left: auto;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.tryon-slider {
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--border-color);
+  border-radius: 4px;
+  outline: none;
+}
+
+.tryon-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, var(--gold) 0%, #B8962E 100%);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
+}
+
+.tryon-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, var(--gold) 0%, #B8962E 100%);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
+}
+
+.tryon-capture-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--gold) 0%, #B8962E 100%);
+  color: var(--bg-dark);
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tryon-capture-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.35);
+}
+
+/* Selected info */
+.tryon-selected-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.tryon-selected-info img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.tryon-selected-info h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.tryon-selected-info p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* --- Saree Selector Strip --- */
+.tryon-selector {
+  max-width: 1100px;
+  margin: 3rem auto 0;
+  padding: 0 2rem;
+}
+
+.tryon-selector__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.tryon-selector__strip {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 1rem 0.5rem 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) rgba(255, 255, 255, 0.05);
+}
+
+.tryon-selector__strip::-webkit-scrollbar {
+  height: 6px;
+}
+
+.tryon-selector__strip::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+.tryon-selector__strip::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 3px;
+}
+
+.tryon-selector__item {
+  flex-shrink: 0;
+  width: 120px;
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 0;
+  text-align: center;
+}
+
+.tryon-selector__item:hover {
+  border-color: rgba(212, 175, 55, 0.5);
+  transform: translateY(-4px);
+}
+
+.tryon-selector__item--active {
+  border-color: var(--gold);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+}
+
+.tryon-selector__item img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+.tryon-selector__item-name {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.65rem;
+  color: var(--text-primary);
+  padding: 0.3rem 0.4rem 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tryon-selector__item-price {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.65rem;
+  color: var(--gold);
+  font-weight: 600;
+  padding: 0 0.4rem 0.4rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .tryon-content {
+    grid-template-columns: 1fr;
+    padding: 0 1rem;
+  }
+
+  .tryon-controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .tryon-control-group {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .tryon-capture-btn {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .tryon-tabs {
+    gap: 0.5rem;
+  }
+
+  .tryon-tab {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
